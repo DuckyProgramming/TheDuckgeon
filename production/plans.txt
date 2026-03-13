@@ -1,0 +1,177 @@
+STRUCTURE
+
+overlayManager with array of active overlays
+overlays are dynamically instantiated when called, once closed they leave behind a "data" object stored in the overlayManager while they themselves are deleted
+all overlays have a player attribute evern if not attributable to the player, call them player:-1 if stored
+
+nodes are now the rooms and hallways
+tiles are in the nodes and can dynamically move
+a combatant object is always attached to a tile object
+tiles are created dynamically and stored inside the node
+they don't have tilePositions, only nodes have tilePositions
+
+when you go to a room, pick from 3
+
+instead of operating this in the group, run it in the tileManager for targetting
+the tiles each have an attribute for their occupant
+some actions target an inividual while others target the whole room
+
+any number of players can stand in a room, in a row
+max 4 ducks in a room, they stand above and below
+in a corridor, players stand in a row
+ducks go on either side, max 2 ducks in at once
+
+turn order is random each time
+you have 5 energy per turn
+once you spend them all, your turn ends
+you can end your turn with a button
+after making at least one move, you can pass, which lets another player take a turn
+continue until all players expend turns
+then run the end turn cycle (ducks attack, event), and begin next turn
+
+ducks can spawn in all corridors that aren't secure
+ducks can start the game in a room, but can never spawn there later in the game
+ducks starting in rooms never move
+ducks starting in corridors move around and patrol, they tend to move toward players
+ducks deal 3 damage per turn (they target players randomly if any are in the room) and have 10-15 health
+
+when ducks get a turn, all get a chance to attack
+only some move, decided randomly
+the order they move in is random
+
+corridor doors can be closed
+they only close if nobody is there
+if closed nothing can ever go there
+some cards can open or destroy doors
+also sometimes they close behind you lol (but only once per door and only a few randomly)
+
+search action spends 1 energy
+75% chance to reveal an item
+if you fail, no searching here can ever happen agaim
+revealed items must be picked up by clicking on an empty item slot which takes 1 energy
+
+random crits - player has 5% chance to do 3* damage
+
+ROOMS
+
+vent room - move to a random location, -1 health
+
+STATUSES
+
+temporary - lasts until you leave the room
+strength, dex - same as movebuild
+weak, vulnerable - same as movebuild
+frail doesn't exist because yellow ducks don't gain block
+
+
+CARDS
+
+each character has 12 cards in their deck
+6 in deck are "standard" cards
+all characters have these but each character gets 1 at a cheaper cost and 1 at a more expensive cost
+6 in deck are unique
+only this character has them, usually a better version of an existing card
+
+void is the only status card
+called fatigue, but has the void effect of losing 1 energy
+playing cards don't fatigue you, ONLY ducks can fatigue you
+
+NO CARDS EXHAUST
+
+basic:
+strike - deal 4 damage
+defend - add 4 block
+step - move 1 tile
+
+standard:
+repairs - remove a malfunction from a room (cheaper on donakho, more expensive on [])
+break - open a door, or add a malfunction (cheaper on randy, more expnive on donakho)
+security - secure a corridor if you are in or next to it and both sides are explored and have no ducks (cheaper on george, more expensive on randy)
+rest - remove a void (cheaper on [], more expensive on [])
+
+george:
+
+sakura:
+
+donakho:
+
+randy:
+
+good aim - gain 2 temp strength, trigger your current weapon for free
+
+HEAVY ITEMS
+
+revolver - 8 damage, 6 bullets in clip, 12 in reserve, 1 energy to use
+walkie-talkie - 
+recon drone - 
+
+scythe - 
+dust - 
+[] - 
+
+autoshotgun - 6-12 damage, 3 shots in clip, 3 in reserve, 0 energy to use first time per turn
+sentry - spawn a sentry object in the room, it automatically deals 5 damage per turn to an enemy in the room
+shield generator - spawn a shield object in the room, it adds 5 block to all players while alive
+
+grenade launcher - can deal 15 damage with 1 shot in the clip, also holds an extra grenade item
+[]
+[]
+
+?:
+
+detonation charge - adds an activated charge to hand next turn, 1 energy to use, 1 shot in clip, 4 in reserve, activated charge can be used as an attack, destroy wall, or be discarded for 1 energy, if not used injure yourself
+rpg - 1 use, trigger a stronger grenade effect on adjacent room or hallway and destroy adjacent doors, 2 energy
+[]
+[]
+[]
+[anti-crit armor]
+
+
+CHARACTERS
+
+character - title
+each has three "loadouts"
+this lets you pick two heavy items to start with
+alternately you can pick to have one of your two regular items + 1 random from the ? pool
+
+you can also pick a single light item cause why not
+
+each room has a set of items
+pick up item is an action that takes 1 energy
+you can randomly find heavy and light items when you search in a room
+
+george - the agent
+cards specialize around securing areas and ordering around allies
+[officer gear - revolver + walkie-talkie]
+[the deadliest gun - revolver + lasso]
+[the spy - walkie-talkie + recon drone]
+
+sakura - the creation
+cards specialize in picking fights and healing
+[blossom - scythe + dust]
+[]
+[]
+
+donakho - the builder
+cards specialize around repairing rooms and using computers
+[construction - autoshotgun + sentry]
+[hardware - sentry + heavy armor]
+[defender - autoshotgun + shield generator]
+
+randy - the inspector
+cards specialize in moving fast and surviving
+[demolitions - grenade launcher + []]
+[]
+[]
+
+ITEMS
+
+light items:
+health pack - heal 10 hp
+ammo box - fully refill your reserve ammo
+grenade - deal 10-20 damage to all individuals in an area
+smoke bomb - move 1 tile, ignore opportunity attacks
+energy drink - refill energy and redraw your hand
+
+when using an item, pull up an overlay that lets them pick to use it or discard it
+
